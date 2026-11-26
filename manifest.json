@@ -1,0 +1,28 @@
+{
+  "name": "নতুন সমবায় সমিতি - ব্যবস্থাপনা অ্যাপ",
+  "short_name": "সমবায় সমিতি",
+  "description": "অফলাইন ও অনলাইন সমবায় সমিতি হিসাব, সদস্য, সঞ্চয় ও ঋণ ব্যবস্থাপনা অ্যাপ",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f1f5f9",
+  "theme_color": "#0b4a9f",
+  "lang": "bn-BD",
+  "dir": "ltr",
+  "categories": ["finance", "business", "productivity"],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
