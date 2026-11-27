@@ -1,8 +1,8 @@
-```html
 <!DOCTYPE html>
 <html lang="bn">
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0b4a9f">
+<head>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0b4a9f">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>নতুন সমবায় সমিতি | Somobay Somiti Management</title>
@@ -181,7 +181,7 @@
         <span id="last-sync-label" class="text-[11px] font-medium text-slate-400">সব ডাটা আপ-টু-ডেট</span>
       </div>
 
-      <!-- 4-Column Category Grid (Exact 12-Tile Layout Matching Screenshot 1) -->
+      <!-- 4-Column Category Grid -->
       <div class="grid grid-cols-4 gap-2.5">
         <!-- 1. Reports -->
         <button onclick="openModule('reports')" class="cat-btn bg-white rounded-2xl p-3 card-shadow flex flex-col items-center justify-center text-center gap-2">
@@ -240,7 +240,7 @@
           <span class="text-[11px] font-bold text-slate-700 leading-tight" data-i18n="cat_banking">ব্যাংকিং</span>
         </button>
 
-        <!-- 8. Loan Desk (Admin Approval -> Cashier Disbursement) -->
+        <!-- 8. Loan Desk -->
         <button onclick="openModule('loan-desk')" class="cat-btn bg-white rounded-2xl p-3 card-shadow flex flex-col items-center justify-center text-center gap-2 relative">
           <span id="desk-badge" class="hidden absolute top-1.5 right-1.5 bg-amber-100 text-amber-700 text-[10px] font-bold px-1.5 rounded-full">0</span>
           <div class="w-10 h-10 rounded-xl bg-blue-50 text-[#0A4DA2] flex items-center justify-center">
@@ -250,7 +250,7 @@
         </button>
       </div>
 
-      <!-- Member Usage Statistics Card (Matching Screenshot 1) -->
+      <!-- Member Usage Statistics Card -->
       <div class="bg-white rounded-2xl p-4 card-shadow space-y-2.5">
         <div class="flex items-center justify-between">
           <div>
@@ -274,7 +274,7 @@
         </div>
       </div>
 
-      <!-- Bottom Row 4 Category Icons (Matching Screenshot 1) -->
+      <!-- Bottom Row 4 Category Icons -->
       <div class="grid grid-cols-4 gap-2.5">
         <!-- 9. Income & Expense -->
         <button onclick="openModule('income-expense')" class="cat-btn bg-white rounded-2xl p-3 card-shadow flex flex-col items-center justify-center text-center gap-2">
@@ -361,7 +361,7 @@
           </button>
         </div>
 
-        <!-- 3-Way Segmented Tab (Matching Screenshot 2) -->
+        <!-- 3-Way Segmented Tab -->
         <div class="bg-slate-100 p-1 rounded-2xl grid grid-cols-3 gap-1 text-xs font-bold">
           <button onclick="switchAuthTab('admin')" id="auth-tab-admin" class="py-2.5 rounded-xl bg-[#0A4DA2] text-white transition">প্রশাসনিক লগইন</button>
           <button onclick="switchAuthTab('member')" id="auth-tab-member" class="py-2.5 rounded-xl text-slate-600 transition">সদস্য লগইন</button>
@@ -370,7 +370,6 @@
 
         <!-- TAB 1: ADMINISTRATIVE LOGIN & FIRST-INSTALL ADMIN SIGNUP -->
         <div id="auth-pane-admin" class="space-y-3">
-          <!-- Sub-Toggle: Admin/Cashier Login vs Master Admin Sign-up -->
           <div class="grid grid-cols-2 gap-2 bg-blue-50/80 p-1 rounded-xl text-xs font-bold border border-blue-100">
             <button type="button" onclick="switchAdminSubMode('login')" id="admin-sub-login-btn" class="py-2 rounded-lg bg-white text-[#0A4DA2] shadow-xs transition">
               অ্যাডমিন / ক্যাশিয়ার লগইন
@@ -408,7 +407,6 @@
 
           <!-- Sub-Form B: Master Admin Sign-up (First Install) -->
           <div id="admin-signup-subform" class="hidden space-y-3">
-            <!-- If Master Admin is ALREADY registered, show Locked Info Card -->
             <div id="admin-already-registered-box" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-4 space-y-2 text-xs">
               <div class="flex items-center gap-2 text-amber-800 font-bold text-sm">
                 <i data-lucide="lock" class="w-4 h-4"></i>
@@ -417,15 +415,11 @@
               <p class="text-slate-700 leading-relaxed">
                 এই অ্যাপটি প্রথম ইনস্টলকারী <strong><span id="registered-admin-display">---</span></strong> কর্তৃক প্রধান অ্যাডমিন হিসেবে নিবন্ধিত হয়েছে। নিরাপত্তার স্বার্থে নতুন করে প্রধান অ্যাডমিন সাইন-আপ বন্ধ রাখা হয়েছে।
               </p>
-              <p class="text-[11px] text-slate-500">
-                অন্য মোবাইল থেকে লগইন করতে "ক্লাউড সিঙ্ক" থেকে সিঙ্ক কোড যুক্ত করুন অথবা নিবন্ধিত অ্যাডমিন মোবাইল ও পাসওয়ার্ড দিয়ে লগইন করুন।
-              </p>
               <button type="button" onclick="switchAdminSubMode('login')" class="w-full bg-[#0A4DA2] text-white font-bold py-2.5 rounded-xl mt-1">
                 অ্যাডমিন লগইন পাতায় যান
               </button>
             </div>
 
-            <!-- Active Sign-up Form (Only shown on First Install when no Master Admin exists) -->
             <form id="master-admin-signup-form" onsubmit="handleMasterAdminSignup(event)" class="space-y-3">
               <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 text-[11px] text-emerald-900">
                 <strong>প্রথম ইনস্টল সুবিধা:</strong> আপনি প্রথমবার এই অ্যাপটি ওপেন করেছেন। সাইন-আপ করলে আপনি হবেন <strong>প্রধান অ্যাডমিন (Master Admin)</strong> এবং অ্যাপের সবকিছু এডিট ও নিয়ন্ত্রণ করতে পারবেন।
@@ -455,7 +449,6 @@
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">ক্যাশিয়ার পাসওয়ার্ড সেট করুন *</label>
                 <input type="text" name="cashierPassword" value="cashier123" required class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0A4DA2]" />
-                <p class="text-[10px] text-slate-400 mt-0.5">ক্যাশিয়ার এই পাসওয়ার্ড দিয়ে ঋণ বিতরণ ও ক্যাশ পরিচালনা করবেন।</p>
               </div>
 
               <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl shadow-md transition">
@@ -607,7 +600,7 @@
             <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0A4DA2]"></i> ঋণ ডেস্ক ও বিতরণ
           </button>
           <button onclick="closeNavDrawer(); openModule('banking');" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-blue-50">
-            <i data-lucide="landmark" class="w-4 h-4 text-[#0A4DA2]"></i> সমিতি ব্যাংকিং
+            <i data-lucide="landmark" class="w-4 h-4 text-[#0A4DA2]"></i> সমিতি ব্যাংকিং ও একাউন্ট
           </button>
           <button onclick="closeNavDrawer(); openModule('income-expense');" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-blue-50">
             <i data-lucide="arrow-up-down" class="w-4 h-4 text-[#0A4DA2]"></i> আয় ও ব্যয় হিসাব
@@ -667,7 +660,6 @@
         window.cloudEngine.auth = auth;
         window.cloudEngine.user = auth.currentUser;
 
-        // Subscribe to current Somiti Sync ID
         if (window.attachSomitiCloudListener) {
           window.attachSomitiCloudListener(window.getSomitiSyncId());
         }
@@ -750,8 +742,7 @@
     const defaultState = {
       version: 1,
       syncId: window.getSomitiSyncId(),
-      // Master Admin profile (null on fresh install until the first installer signs up)
-      adminProfile: null, // { name, mobile, password, cashierPassword, createdAt }
+      adminProfile: null,
       settings: {
         somitiName: 'নতুন সমবায় সমিতি',
         logo: '',
@@ -759,7 +750,17 @@
         maxMembers: 100,
         lastSync: new Date().toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' })
       },
-      // Session state (stored per-device in sessionStorage/localStorage)
+      // সমিতির ব্যাংক একাউন্ট ও মোবাইল ব্যাংকিং তথ্য (Editable by Admin)
+      paymentAccounts: {
+        bankName: '',
+        branchName: '',
+        accountName: '',
+        accountNumber: '',
+        bkashNumber: '',
+        bkashType: 'পার্সোনাল (Personal)',
+        nagadNumber: '',
+        nagadType: 'পার্সোনাল (Personal)'
+      },
       banking: {
         bankBalance: 0,
         cashBalance: 0
@@ -770,7 +771,6 @@
       smsLogs: []
     };
 
-    // Per-device active login session
     const SESSION_KEY = 'somobay_active_session_v2';
     let currentSession = loadSession();
     let state = loadState();
@@ -799,6 +799,7 @@
           ...parsed,
           syncId: parsed.syncId || window.getSomitiSyncId(),
           settings: { ...defaultState.settings, ...(parsed.settings || {}) },
+          paymentAccounts: { ...defaultState.paymentAccounts, ...(parsed.paymentAccounts || {}) },
           banking: { ...defaultState.banking, ...(parsed.banking || {}) }
         };
       } catch (e) {
@@ -821,7 +822,6 @@
       }
     }
 
-    // Receive live updates from other mobile devices
     window.mergeRemoteState = function(remoteState) {
       if (!remoteState || typeof remoteState !== 'object') return;
       if ((remoteState.version || 0) > (state.version || 0)) {
@@ -829,6 +829,7 @@
           ...defaultState,
           ...remoteState,
           settings: { ...defaultState.settings, ...(remoteState.settings || {}) },
+          paymentAccounts: { ...defaultState.paymentAccounts, ...(remoteState.paymentAccounts || {}) },
           banking: { ...defaultState.banking, ...(remoteState.banking || {}) }
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -839,7 +840,6 @@
       }
     };
 
-    // Role Check Helpers
     function isAdmin() {
       return currentSession.role === 'admin';
     }
@@ -944,6 +944,7 @@
     }
 
     function copyTextToClipboard(text) {
+      if (!text) return;
       const el = document.createElement('textarea');
       el.value = text;
       document.body.appendChild(el);
@@ -1126,13 +1127,11 @@
       document.getElementById('drawer-somiti-name').textContent = state.settings.somitiName;
       document.getElementById('dash-sync-id').textContent = state.syncId;
 
-      // Show/Hide Pencil Edit Icon on Header only for Admin
       const editBtn = document.getElementById('header-edit-btn');
       if (editBtn) {
         editBtn.style.display = isAdmin() ? 'flex' : 'none';
       }
 
-      // First Install Banner
       const firstInstallBanner = document.getElementById('first-install-banner');
       if (firstInstallBanner) {
         if (!state.adminProfile) {
@@ -1153,7 +1152,6 @@
         logoDef.classList.remove('hidden');
       }
 
-      // Role & Session Info
       const roleMap = {
         admin: {
           badge: 'অ্যাডমিন',
@@ -1192,11 +1190,9 @@
         logoutBtn.style.display = currentSession.role === 'guest' ? 'none' : 'inline-block';
       }
 
-      // Balances
       document.getElementById('dash-balance').textContent = formatMoney(fin.availableBalance);
       document.getElementById('dash-profit').textContent = formatMoney(fin.currentProfit);
 
-      // Member Counts & Usage Progress Bar
       const count = state.members.length;
       const max = state.settings.maxMembers || 100;
       const pct = Math.min(100, Math.round((count / max) * 100));
@@ -1208,7 +1204,6 @@
       document.getElementById('usage-percent-text').textContent = `${toBanglaDigits(pct)}% ব্যবহৃত`;
       document.getElementById('usage-remaining-text').textContent = `${toBanglaDigits(rem)} বাকি আছে..`;
 
-      // Pending Loans Badge
       const pendingCount = state.loans.filter(l => l.status === 'pending_admin' || l.status === 'approved_admin').length;
       const pill = document.getElementById('pending-loan-pill');
       const deskBadge = document.getElementById('desk-badge');
@@ -1282,7 +1277,6 @@
       document.getElementById('auth-modal').classList.remove('hidden');
       switchAuthTab(defaultTab);
       if (defaultTab === 'admin') {
-        // Automatically default to signup on first install if no Master Admin exists
         const targetSub = subMode || (!state.adminProfile ? 'signup' : 'login');
         switchAdminSubMode(targetSub);
       }
@@ -1348,7 +1342,6 @@
       lucide.createIcons();
     }
 
-    // First-Install Master Admin Sign-up Handler
     function handleMasterAdminSignup(e) {
       e.preventDefault();
       if (state.adminProfile) {
@@ -1371,7 +1364,6 @@
       };
       state.settings.somitiName = somitiName;
 
-      // Auto-login the creator as Master Admin
       currentSession = {
         role: 'admin',
         name: adminName,
@@ -1515,7 +1507,7 @@
     }
 
     // =========================================================================
-    // 1. REPORTS MODULE (মাসিক আয়, বাৎসরিক আয়, ঋণ বিতরণ, স্থিতি মূলধন)
+    // 1. REPORTS MODULE
     // =========================================================================
     function renderReportsModule(container, activeTab = 'monthly') {
       const fin = getFinancialSummary();
@@ -1667,7 +1659,7 @@
     }
 
     // =========================================================================
-    // 2. MEMBERS MODULE (নতুন সদস্য ফর্ম + সদস্য প্রোফাইল + অ্যাডমিন এডিট)
+    // 2. MEMBERS MODULE
     // =========================================================================
     function renderMembersModule(container, subTab = 'new') {
       container.innerHTML = `
@@ -1703,33 +1695,33 @@
             <div class="grid grid-cols-2 gap-2.5">
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">পিতার নাম *</label>
-                <input type="text" name="fatherName" placeholder="পিতার নাম" required class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm" />
+                <input type="text" name="fatherName" placeholder="পিতার নাম" required class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm" />
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">মাতার নাম *</label>
-                <input type="text" name="motherName" placeholder="মাতার নাম" required class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm" />
+                <input type="text" name="motherName" placeholder="মাতার নাম" required class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm" />
               </div>
             </div>
 
             <div class="grid grid-cols-2 gap-2.5">
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">স্বামী/স্ত্রীর নাম</label>
-                <input type="text" name="spouseName" placeholder="স্বামী বা স্ত্রীর নাম" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm" />
+                <input type="text" name="spouseName" placeholder="স্বামী বা স্ত্রীর নাম" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm" />
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">নমিনির নাম *</label>
-                <input type="text" name="nomineeName" placeholder="নমিনির পূর্ণ নাম" required class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm" />
+                <input type="text" name="nomineeName" placeholder="নমিনির পূর্ণ নাম" required class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm" />
               </div>
             </div>
 
             <div class="grid grid-cols-2 gap-2.5">
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">জাতীয় পরিচয়পত্র (NID) *</label>
-                <input type="text" name="nid" placeholder="NID নম্বর" required class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm" />
+                <input type="text" name="nid" placeholder="NID নম্বর" required class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm" />
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">মোবাইল নম্বর *</label>
-                <input type="tel" name="mobile" placeholder="017xxxxxxxx" required class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm" />
+                <input type="tel" name="mobile" placeholder="017xxxxxxxx" required class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm" />
               </div>
             </div>
 
@@ -1854,7 +1846,6 @@
       }
     }
 
-    // Member Profile Modal (With Master Admin Full Edit & Delete Capability)
     function openMemberProfile(memberId, editMode = false) {
       const m = state.members.find(x => x.id === memberId);
       if (!m) return;
@@ -2019,6 +2010,190 @@
     }
 
     // =========================================================================
+    // HELPER: RENDER SOMITI PAYMENT ACCOUNTS CARD (With Admin Edit)
+    // =========================================================================
+    function renderSomitiAccountsCard(showEditBtn = true) {
+      const pa = state.paymentAccounts || {};
+      const hasBank = pa.bankName || pa.accountNumber;
+      const hasBkash = pa.bkashNumber;
+      const hasNagad = pa.nagadNumber;
+
+      return `
+        <div class="bg-white rounded-2xl p-4 card-shadow space-y-3 border border-blue-100">
+          <div class="flex items-center justify-between border-b pb-2">
+            <div class="flex items-center gap-2">
+              <div class="w-7 h-7 rounded-lg bg-blue-50 text-[#0A4DA2] flex items-center justify-center">
+                <i data-lucide="credit-card" class="w-4 h-4"></i>
+              </div>
+              <h3 class="text-xs sm:text-sm font-bold text-slate-800">সমিতির ব্যাংক ও মোবাইল ব্যাংকিং তথ্য</h3>
+            </div>
+            ${(isAdmin() && showEditBtn) ? `
+              <button type="button" onclick="openEditPaymentAccountsModal()" class="bg-amber-100 hover:bg-amber-200 text-amber-900 text-[11px] font-bold px-2.5 py-1 rounded-xl flex items-center gap-1 transition">
+                <i data-lucide="pencil" class="w-3 h-3"></i> এডিট করুন
+              </button>
+            ` : ''}
+          </div>
+
+          ${(!hasBank && !hasBkash && !hasNagad) ? `
+            <div class="text-center py-4 bg-slate-50 rounded-xl border border-dashed border-slate-200 space-y-1.5">
+              <p class="text-xs text-slate-500">সমিতির ব্যাংক একাউন্ট, বিকাশ বা নগদ নাম্বার এখনো যুক্ত করা হয়নি।</p>
+              ${isAdmin() ? `
+                <button type="button" onclick="openEditPaymentAccountsModal()" class="bg-[#0A4DA2] text-white text-xs font-bold px-3.5 py-1.5 rounded-xl mt-1">
+                  + একাউন্ট ও নাম্বার যুক্ত করুন
+                </button>
+              ` : ''}
+            </div>
+          ` : `
+            <div class="space-y-2 text-xs">
+              ${hasBank ? `
+                <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-100 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <span class="text-[10px] font-bold uppercase text-[#0A4DA2] bg-white px-2 py-0.5 rounded-full border border-blue-100">ব্যাংক একাউন্ট</span>
+                    <p class="font-bold text-slate-900 mt-1 truncate">${pa.bankName || 'ব্যাংক নির্ধারিত নয়'} ${pa.branchName ? `• শাখা: ${pa.branchName}` : ''}</p>
+                    ${pa.accountName ? `<p class="text-[11px] text-slate-600 truncate">হিসাবের নাম: ${pa.accountName}</p>` : ''}
+                    <p class="font-mono font-extrabold text-sm text-[#0A4DA2] mt-0.5">${pa.accountNumber || '---'}</p>
+                  </div>
+                  ${pa.accountNumber ? `
+                    <button type="button" onclick="copyTextToClipboard('${pa.accountNumber}')" class="bg-white border border-blue-200 text-[#0A4DA2] font-bold px-2.5 py-1.5 rounded-xl text-[11px] shrink-0 active:scale-95">
+                      কপি
+                    </button>
+                  ` : ''}
+                </div>
+              ` : ''}
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${hasBkash ? `
+                  <div class="p-2.5 rounded-xl bg-pink-50/70 border border-pink-100 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <span class="text-[10px] font-bold text-pink-700">বিকাশ (bKash) • ${pa.bkashType || 'পার্সোনাল'}</span>
+                      <p class="font-mono font-extrabold text-sm text-pink-900 mt-0.5">${pa.bkashNumber}</p>
+                    </div>
+                    <button type="button" onclick="copyTextToClipboard('${pa.bkashNumber}')" class="bg-white border border-pink-200 text-pink-700 font-bold px-2.5 py-1 rounded-lg text-[11px] shrink-0">
+                      কপি
+                    </button>
+                  </div>
+                ` : ''}
+
+                ${hasNagad ? `
+                  <div class="p-2.5 rounded-xl bg-orange-50/70 border border-orange-100 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <span class="text-[10px] font-bold text-orange-700">নগদ (Nagad) • ${pa.nagadType || 'পার্সোনাল'}</span>
+                      <p class="font-mono font-extrabold text-sm text-orange-900 mt-0.5">${pa.nagadNumber}</p>
+                    </div>
+                    <button type="button" onclick="copyTextToClipboard('${pa.nagadNumber}')" class="bg-white border border-orange-200 text-orange-700 font-bold px-2.5 py-1 rounded-lg text-[11px] shrink-0">
+                      কপি
+                    </button>
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function openEditPaymentAccountsModal() {
+      if (!isAdmin()) {
+        return showToast('শুধুমাত্র প্রধান অ্যাডমিন ব্যাংক ও মোবাইল ব্যাংকিং তথ্য এডিট করতে পারবেন!', 'error');
+      }
+      const pa = state.paymentAccounts || {};
+      const card = document.getElementById('profile-modal-card');
+      card.innerHTML = `
+        <div class="bg-[#0A4DA2] text-white p-4 flex items-center justify-between shrink-0">
+          <h3 class="text-base font-bold">ব্যাংক ও বিকাশ/নগদ তথ্য এডিট</h3>
+          <button onclick="document.getElementById('profile-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <form onsubmit="handleSavePaymentAccounts(event)" class="p-4 overflow-y-auto space-y-3 text-xs">
+          <div class="bg-blue-50/70 p-3 rounded-2xl space-y-2.5 border border-blue-100">
+            <p class="font-bold text-[#0A4DA2] text-xs">১. সমিতির ব্যাংক একাউন্টের বিবরণ</p>
+            <div>
+              <label class="font-bold text-slate-700 block mb-1">ব্যাংকের নাম (Bank Name)</label>
+              <input type="text" name="bankName" value="${pa.bankName || ''}" placeholder="যেমন: ইসলামী ব্যাংক বাংলাদেশ পিএলসি / সোনালী ব্যাংক" class="w-full border border-slate-200 rounded-xl px-3 py-2 bg-white" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">শাখার নাম (Branch Name)</label>
+                <input type="text" name="branchName" value="${pa.branchName || ''}" placeholder="যেমন: মতিঝিল শাখা" class="w-full border border-slate-200 rounded-xl px-3 py-2 bg-white" />
+              </div>
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">হিসাবের নাম (A/C Title)</label>
+                <input type="text" name="accountName" value="${pa.accountName || state.settings.somitiName}" placeholder="সমিতির নাম" class="w-full border border-slate-200 rounded-xl px-3 py-2 bg-white" />
+              </div>
+            </div>
+            <div>
+              <label class="font-bold text-slate-700 block mb-1">ব্যাংক একাউন্ট নাম্বার (Account Number)</label>
+              <input type="text" name="accountNumber" value="${pa.accountNumber || ''}" placeholder="যেমন: 20501234567890123" class="w-full border border-slate-200 rounded-xl px-3 py-2 bg-white font-mono font-bold" />
+            </div>
+          </div>
+
+          <div class="bg-pink-50/60 p-3 rounded-2xl space-y-2 border border-pink-100">
+            <p class="font-bold text-pink-800 text-xs">২. সমিতির বিকাশ (bKash) তথ্য</p>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">বিকাশ নাম্বার</label>
+                <input type="tel" name="bkashNumber" value="${pa.bkashNumber || ''}" placeholder="017xxxxxxxx" class="w-full border border-slate-200 rounded-xl px-3 py-2 bg-white font-mono font-bold" />
+              </div>
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">একাউন্ট ধরন</label>
+                <select name="bkashType" class="w-full border border-slate-200 rounded-xl px-2.5 py-2 bg-white">
+                  <option value="পার্সোনাল (Personal)" ${pa.bkashType === 'পার্সোনাল (Personal)' ? 'selected' : ''}>পার্সোনাল</option>
+                  <option value="এজেন্ট (Agent)" ${pa.bkashType === 'এজেন্ট (Agent)' ? 'selected' : ''}>এজেন্ট</option>
+                  <option value="মার্চেন্ট (Merchant)" ${pa.bkashType === 'মার্চেন্ট (Merchant)' ? 'selected' : ''}>মার্চেন্ট</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-orange-50/60 p-3 rounded-2xl space-y-2 border border-orange-100">
+            <p class="font-bold text-orange-800 text-xs">৩. সমিতির নগদ (Nagad) তথ্য</p>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">নগদ নাম্বার</label>
+                <input type="tel" name="nagadNumber" value="${pa.nagadNumber || ''}" placeholder="018xxxxxxxx" class="w-full border border-slate-200 rounded-xl px-3 py-2 bg-white font-mono font-bold" />
+              </div>
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">একাউন্ট ধরন</label>
+                <select name="nagadType" class="w-full border border-slate-200 rounded-xl px-2.5 py-2 bg-white">
+                  <option value="পার্সোনাল (Personal)" ${pa.nagadType === 'পার্সোনাল (Personal)' ? 'selected' : ''}>পার্সোনাল</option>
+                  <option value="উদ্যোক্তা (Uddokta)" ${pa.nagadType === 'উদ্যোক্তা (Uddokta)' ? 'selected' : ''}>উদ্যোক্তা</option>
+                  <option value="মার্চেন্ট (Merchant)" ${pa.nagadType === 'মার্চেন্ট (Merchant)' ? 'selected' : ''}>মার্চেন্ট</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full bg-[#0A4DA2] hover:bg-blue-800 text-white font-bold py-3 rounded-xl shadow-md">
+            ব্যাংক ও বিকাশ/নগদ তথ্য সংরক্ষণ করুন
+          </button>
+        </form>
+      `;
+      document.getElementById('profile-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function handleSavePaymentAccounts(e) {
+      e.preventDefault();
+      if (!isAdmin()) return showToast('শুধুমাত্র প্রধান অ্যাডমিন পরিবর্তন করতে পারবেন!', 'error');
+      const fd = new FormData(e.target);
+      state.paymentAccounts = {
+        bankName: fd.get('bankName').trim(),
+        branchName: fd.get('branchName').trim(),
+        accountName: fd.get('accountName').trim(),
+        accountNumber: fd.get('accountNumber').trim(),
+        bkashNumber: fd.get('bkashNumber').trim(),
+        bkashType: fd.get('bkashType'),
+        nagadNumber: fd.get('nagadNumber').trim(),
+        nagadType: fd.get('nagadType')
+      };
+      saveState();
+      document.getElementById('profile-modal').classList.add('hidden');
+      showToast('সমিতির ব্যাংক, শাখা, বিকাশ ও নগদ তথ্য সংরক্ষিত হয়েছে!');
+      if (activeModule) openModule(activeModule);
+    }
+
+    // =========================================================================
     // 3. SAVINGS & INTERNATIONAL PAYMENT GATEWAY MODULE
     // =========================================================================
     function renderSavingsModule(container) {
@@ -2031,6 +2206,8 @@
         .slice(0, 12);
 
       container.innerHTML = `
+        ${renderSomitiAccountsCard(true)}
+
         <form onsubmit="handleSavingsPayment(event)" class="bg-white rounded-2xl p-4 card-shadow space-y-3">
           <div class="flex items-center justify-between border-b pb-2">
             <h3 class="text-sm font-bold text-[#0A4DA2]">আন্তর্জাতিক ও দেশীয় পেমেন্ট গেটওয়ে</h3>
@@ -2093,6 +2270,11 @@
           </div>
 
           <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">ট্রানজেকশন আইডি / রেফারেন্স (ঐচ্ছিক)</label>
+            <input type="text" name="trxId" placeholder="যেমন: TrxID 9H7G6F5D বা ব্যাংক স্লিপ নং" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs" />
+          </div>
+
+          <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">তহবিল জমা হবে কোথায়? *</label>
             <div class="grid grid-cols-2 gap-2 text-xs font-bold">
               <label class="flex items-center gap-2 border border-slate-200 rounded-xl p-2.5 cursor-pointer">
@@ -2111,7 +2293,7 @@
           </button>
         </form>
 
-        <!-- Recent Gateway Transactions (With Admin Delete Option) -->
+        <!-- Recent Gateway Transactions -->
         <div class="bg-white rounded-2xl p-4 card-shadow space-y-2.5">
           <h4 class="text-xs font-bold text-slate-800">সাম্প্রতিক সঞ্চয় ও পেমেন্ট লেনদেন</h4>
           ${recentPayments.length === 0 ? `<p class="text-xs text-slate-400 text-center py-4">কোনো লেনদেন এখনো জমা হয়নি।</p>` : `
@@ -2120,7 +2302,7 @@
                 <div class="p-2.5 rounded-xl bg-slate-50 flex items-center justify-between text-xs">
                   <div>
                     <p class="font-bold text-slate-800">${t.memberName} <span class="text-[10px] font-semibold text-[#0A4DA2]">(${t.subType})</span></p>
-                    <p class="text-[11px] text-slate-500">${t.country} • ${t.method} • ${t.account === 'bank' ? 'ব্যাংক' : 'নগদ'}</p>
+                    <p class="text-[11px] text-slate-500">${t.country} • ${t.method} ${t.trxId ? `• Trx: ${t.trxId}` : ''}</p>
                   </div>
                   <div class="flex items-center gap-2">
                     <span class="font-bold text-emerald-600">+${formatMoney(t.amount)}</span>
@@ -2144,6 +2326,7 @@
       const amount = Number(fd.get('amount'));
       const paymentType = fd.get('paymentType');
       const account = fd.get('account');
+      const trxId = (fd.get('trxId') || '').trim();
 
       let txType = 'savings';
       if (paymentType === 'মাসিক চাঁদা') txType = 'subscription';
@@ -2174,6 +2357,7 @@
         memberName: member.name,
         country: fd.get('country'),
         method: fd.get('method'),
+        trxId,
         account,
         amount,
         date: new Date().toISOString()
@@ -2383,7 +2567,7 @@
     }
 
     // =========================================================================
-    // 5. LOAN DESK (Admin Approval -> Cashier Disbursement + Admin Edit)
+    // 5. LOAN DESK
     // =========================================================================
     function renderLoanDeskModule(container) {
       const pendingAdmin = state.loans.filter(l => l.status === 'pending_admin');
@@ -2698,7 +2882,7 @@
     }
 
     // =========================================================================
-    // 7. SOMITI BANKING MODULE (ব্যাংক ব্যালেন্স ও হাতে নগদ + অ্যাডমিন এডিট)
+    // 7. SOMITI BANKING MODULE (ব্যাংক ব্যালেন্স, একাউন্ট তথ্য ও হাতে নগদ)
     // =========================================================================
     function renderBankingModule(container) {
       const fin = getFinancialSummary();
@@ -2721,6 +2905,9 @@
           </div>
         </div>
 
+        <!-- সমিতির ব্যাংক একাউন্ট, শাখা, বিকাশ ও নগদ কার্ড (এডিট বাটনসহ) -->
+        ${renderSomitiAccountsCard(true)}
+
         <form onsubmit="handleBankingAction(event)" class="bg-white rounded-2xl p-4 card-shadow space-y-3">
           <h3 class="text-sm font-bold text-slate-800 border-b pb-2">ব্যাংক ও ক্যাশ লেনদেন এন্ট্রি</h3>
 
@@ -2741,7 +2928,7 @@
 
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">বিবরণ / ব্যাংক নাম (ঐচ্ছিক)</label>
-            <input type="text" name="note" placeholder="যেমন: সোনালী ব্যাংক সঞ্চয়ী হিসাব" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm" />
+            <input type="text" name="note" placeholder="যেমন: ${state.paymentAccounts.bankName || 'সোনালী ব্যাংক সঞ্চয়ী হিসাব'}" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm" />
           </div>
 
           <button type="submit" class="w-full bg-[#0A4DA2] hover:bg-blue-800 text-white font-bold py-3 rounded-xl shadow-md transition">
@@ -2750,7 +2937,6 @@
         </form>
 
         ${isAdmin() ? `
-          <!-- Master Admin Direct Balance Override -->
           <form onsubmit="handleAdminDirectBalanceEdit(event)" class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 space-y-3">
             <h4 class="text-xs font-bold text-amber-900 flex items-center gap-1.5">
               <i data-lucide="shield" class="w-4 h-4"></i> অ্যাডমিন সরাসরি ব্যালেন্স সংশোধন (Direct Edit)
@@ -3045,7 +3231,6 @@
             </div>
           </div>
 
-          <!-- Somiti Sync Code Card for Linking Another Mobile -->
           <div class="bg-blue-50/80 border border-blue-200 rounded-2xl p-3.5 space-y-2">
             <p class="text-xs font-bold text-[#0A4DA2]">আপনার সমিতি সিঙ্ক কোড (অন্য মোবাইলের জন্য):</p>
             <div class="flex items-center justify-between bg-white px-3 py-2.5 rounded-xl border border-blue-200">
@@ -3059,7 +3244,6 @@
             </p>
           </div>
 
-          <!-- Connect Another Device via Sync ID -->
           <form onsubmit="handleConnectSyncCode(event)" class="border border-slate-200 rounded-2xl p-3 space-y-2">
             <label class="block text-xs font-bold text-slate-700">অন্য মোবাইলের সমিতি সিঙ্ক কোড যুক্ত করুন:</label>
             <div class="flex gap-2">
@@ -3134,165 +3318,4 @@
           const imported = JSON.parse(e.target.result);
           if (imported && imported.settings) {
             state = imported;
-            if (imported.syncId) localStorage.setItem(SYNC_ID_KEY, imported.syncId);
-            saveState();
-            showToast('ব্যাকআপ ডাটা অপরিবর্তিত অবস্থায় রিস্টোর হয়েছে!');
-            closeModule();
-          } else {
-            showToast('সঠিক ব্যাকআপ ফাইল নয়!', 'error');
-          }
-        } catch (err) {
-          showToast('ফাইল পড়তে সমস্যা হয়েছে!', 'error');
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    // =========================================================================
-    // 11. SETTINGS MODULE (সমিতির নাম, লোগো, ভাষা ও অ্যাডমিন প্রোফাইল এডিট)
-    // =========================================================================
-    function renderSettingsModule(container) {
-      if (!isAdmin()) {
-        container.innerHTML = `
-          <div class="bg-white rounded-2xl p-6 card-shadow text-center space-y-3">
-            <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 mx-auto flex items-center justify-center">
-              <i data-lucide="lock" class="w-6 h-6"></i>
-            </div>
-            <h3 class="text-base font-bold text-slate-800">শুধুমাত্র প্রধান অ্যাডমিনের জন্য সংরক্ষিত</h3>
-            <p class="text-xs text-slate-500">সমিতির নাম, লোগো, ভাষা ও পাসওয়ার্ড পরিবর্তন করতে প্রধান অ্যাডমিন হিসেবে লগইন করুন।</p>
-            <button onclick="openAuthModal('admin', 'login')" class="bg-[#0A4DA2] text-white font-bold px-5 py-2.5 rounded-xl text-xs">
-              প্রধান অ্যাডমিন লগইন
-            </button>
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = `
-        <form onsubmit="handleSaveSettings(event)" class="bg-white rounded-2xl p-4 card-shadow space-y-4">
-          <div class="flex items-center justify-between border-b pb-2">
-            <h3 class="text-sm font-bold text-[#0A4DA2]">সমিতি সেটিংস ও কাস্টমাইজেশন</h3>
-            <span class="bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2 py-0.5 rounded-full">Master Admin</span>
-          </div>
-
-          <!-- 1. Change Somiti Name -->
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">সমিতির নাম পরিবর্তন *</label>
-            <input type="text" name="somitiName" value="${state.settings.somitiName}" required class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-800" />
-          </div>
-
-          <!-- 2. Change Logo -->
-          <div class="border border-slate-200 rounded-2xl p-3 space-y-2">
-            <label class="block text-xs font-bold text-slate-700">সমিতির লোগো পরিবর্তন</label>
-            <div class="flex items-center gap-3">
-              <div id="settings-logo-preview" class="w-14 h-14 rounded-full bg-[#0A4DA2] text-white flex items-center justify-center overflow-hidden shrink-0 border-2 border-amber-400">
-                ${state.settings.logo ? `<img src="${state.settings.logo}" class="w-full h-full object-cover" />` : `<i data-lucide="landmark" class="w-6 h-6 text-amber-400"></i>`}
-              </div>
-              <div class="flex-1 min-w-0 space-y-1.5">
-                <input type="file" accept="image/*" onchange="handleImageUpload(this, 'settings-logo-preview', 'settings-logo-data')" class="text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#0A4DA2] file:text-white" />
-                ${state.settings.logo ? `<button type="button" onclick="resetSomitiLogo()" class="text-[11px] text-rose-600 font-bold block">ডিফল্ট লোগো ফিরিয়ে আনুন</button>` : ''}
-              </div>
-              <input type="hidden" id="settings-logo-data" value="${state.settings.logo || ''}" />
-            </div>
-          </div>
-
-          <!-- 3. Change Language -->
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">ভাষা পরিবর্তন (Language)</label>
-            <div class="grid grid-cols-2 gap-2.5 text-xs font-bold">
-              <label class="flex items-center justify-center gap-2 border rounded-xl p-3 cursor-pointer ${state.settings.language === 'bn' ? 'border-[#0A4DA2] bg-blue-50 text-[#0A4DA2]' : 'border-slate-200'}">
-                <input type="radio" name="language" value="bn" ${state.settings.language === 'bn' ? 'checked' : ''} class="accent-[#0A4DA2]" />
-                <span>বাংলা (Bangla)</span>
-              </label>
-              <label class="flex items-center justify-center gap-2 border rounded-xl p-3 cursor-pointer ${state.settings.language === 'en' ? 'border-[#0A4DA2] bg-blue-50 text-[#0A4DA2]' : 'border-slate-200'}">
-                <input type="radio" name="language" value="en" ${state.settings.language === 'en' ? 'checked' : ''} class="accent-[#0A4DA2]" />
-                <span>English (ইংরেজি)</span>
-              </label>
-            </div>
-          </div>
-
-          <!-- 4. Master Admin & Cashier Security Edit -->
-          ${state.adminProfile ? `
-            <div class="bg-slate-50 p-3 rounded-2xl space-y-2.5 border border-slate-200">
-              <p class="text-xs font-bold text-slate-800">প্রধান অ্যাডমিন ও ক্যাশিয়ার পাসওয়ার্ড পরিবর্তন</p>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-600 mb-1">অ্যাডমিন নাম</label>
-                <input type="text" name="adminName" value="${state.adminProfile.name}" required class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs bg-white" />
-              </div>
-              <div class="grid grid-cols-2 gap-2">
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-600 mb-1">অ্যাডমিন পাসওয়ার্ড</label>
-                  <input type="text" name="adminPassword" value="${state.adminProfile.password}" required class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs bg-white" />
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-600 mb-1">ক্যাশিয়ার পাসওয়ার্ড</label>
-                  <input type="text" name="cashierPassword" value="${state.adminProfile.cashierPassword}" required class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs bg-white" />
-                </div>
-              </div>
-            </div>
-          ` : ''}
-
-          <button type="submit" class="w-full bg-[#0A4DA2] hover:bg-blue-800 text-white font-bold py-3 rounded-xl shadow-md transition">
-            সকল সেটিংস সংরক্ষণ করুন
-          </button>
-        </form>
-      `;
-    }
-
-    function handleSaveSettings(e) {
-      e.preventDefault();
-      if (!isAdmin()) return;
-      const fd = new FormData(e.target);
-      state.settings.somitiName = fd.get('somitiName').trim() || 'নতুন সমবায় সমিতি';
-      state.settings.language = fd.get('language');
-      state.settings.logo = document.getElementById('settings-logo-data').value;
-
-      if (state.adminProfile && fd.get('adminName')) {
-        state.adminProfile.name = fd.get('adminName').trim();
-        state.adminProfile.password = fd.get('adminPassword').trim();
-        state.adminProfile.cashierPassword = fd.get('cashierPassword').trim();
-        currentSession.name = state.adminProfile.name;
-        saveSession();
-      }
-
-      saveState();
-      updateNetworkUI();
-      showToast('সমিতির সেটিংস সফলভাবে সংরক্ষিত হয়েছে!');
-      closeModule();
-    }
-
-    function resetSomitiLogo() {
-      state.settings.logo = '';
-      saveState();
-      renderSettingsModule(document.getElementById('module-content'));
-      lucide.createIcons();
-      showToast('ডিফল্ট লোগো সেট করা হয়েছে।');
-    }
-
-    // =========================================================================
-    // INITIALIZE APP ON LOAD
-    // =========================================================================
-    window.onload = function() {
-      updateNetworkUI();
-      updateDashboardUI();
-      lucide.createIcons();
-
-      // Automatically prompt First-Install Admin Sign-up if no Master Admin exists yet
-      if (!state.adminProfile) {
-        setTimeout(() => {
-          openAuthModal('admin', 'signup');
-        }, 450);
-      }
-    };
-  </script>
- <script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js')
-        .then((reg) => console.log('Service Worker Registered:', reg.scope))
-        .catch((err) => console.log('Service Worker Error:', err));
-    });
-  }
-</script> 
-</body>
-</html>
+            if (imported.syncId) localStorage.setItem(SYNC_ID
